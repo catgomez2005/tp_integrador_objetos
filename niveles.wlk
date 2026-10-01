@@ -6,7 +6,7 @@ class Nivel {
 
     const fondo
 
-    const velocidad=200 //El tiempo en milisegundos entre ticks
+    const tiempoEntreFlechas=100 //El tiempo en milisegundos entre ticks
 
     //const dificultad
     /*
@@ -18,7 +18,7 @@ class Nivel {
 
         self.layout()
 
-        game.onTick(velocidad, "Tocar Cancion", {cancion.tocarSiguiente()})
+        game.onTick(tiempoEntreFlechas, "Tocar Cancion", {cancion.tocarSiguiente()})
 
     }
 
@@ -67,7 +67,7 @@ class Nivel {
 
 //=============== CREACION DE NIVELES ===============//
 
-const nivel1 = new Nivel (cancion = cancionNivel1, fondo="Fondo_Nivel_1.png", velocidad=300)
+const nivel1 = new Nivel (cancion = cancionNivel1, fondo="Fondo_Nivel_1.png", tiempoEntreFlechas=100)
 
 
 //Botones de flechas
@@ -77,7 +77,7 @@ object flechaIzquierda {
 
 	method image()=imagen
 
-	method position()=game.at(2,100)
+	method position()=game.at(xFlechaIzquierda,yFlechas)
 
     method prender(){
         imagen="Flecha_Izquierda.png"
@@ -96,7 +96,7 @@ object flechaArriba {
 
 	method image()=imagen
 
-	method position()=game.at(22,100)
+	method position()=game.at(xFlechaArriba, yFlechas)
 
     method prender(){
         imagen="Flecha_Arriba.png"
@@ -114,7 +114,7 @@ object flechaAbajo {
 
 	method image()=imagen
 
-	method position()=game.at(42,100)
+	method position()=game.at(xFlechaAbajo, yFlechas)
 
     method prender(){
         imagen="Flecha_Abajo.png"
@@ -132,7 +132,7 @@ object flechaDerecha {
 
 	method image()=imagen
 
-	method position()=game.at(62,100)
+	method position()=game.at(xFlechaDerecha, yFlechas)
 
     method prender(){
         imagen= "Flecha_Derecha.png"

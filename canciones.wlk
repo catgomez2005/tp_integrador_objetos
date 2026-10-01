@@ -1,3 +1,11 @@
+//Valores para que encuadre con el fondo
+const xFlechaIzquierda = -8
+const xFlechaArriba = 8
+const xFlechaAbajo = 24
+const xFlechaDerecha = 40
+const yFlechas=65
+const distanciaEntreFlechas=5
+
 //=============== CLASES CANCION, ACORDE Y NOTA ===============//
 
 //Una canción es una LISTA de ACORDES
@@ -75,7 +83,7 @@ class Acorde {
         //Suben todas las notas
         notas.forEach{unaNota => 
 
-            if(unaNota.altura() <= game.height()){ //Si no salio del tablero, sube
+            if(unaNota.altura() <= 65){ //Si no salio del tablero, sube
                 unaNota.avanzar()
             } else {
                 self.borrar()//Sino, borro el acorde
@@ -98,7 +106,7 @@ class NotaIzquierda {
 
     var acierto = false 
 
-    const x = 2
+    const x = xFlechaIzquierda
 
     var y = 0
 
@@ -108,7 +116,7 @@ class NotaIzquierda {
 
 
     method avanzar() {
-        y += 20 //El tamaño de las notas, 
+        y += distanciaEntreFlechas //El tamaño de las notas, 
     }
 
     method altura() = y //Para chequear si salio de la pantalla o no
@@ -121,7 +129,7 @@ class NotaArriba {
 
     var acierto = false 
 
-    const x = 22
+    const x = xFlechaArriba
 
     var y = 0
 
@@ -131,7 +139,7 @@ class NotaArriba {
 
 
     method avanzar() {
-        y += 20 //El tamaño de las notas, 
+        y += distanciaEntreFlechas //El tamaño de las notas, 
     }
 
     method altura() = y //Para chequear si salio de la pantalla o no
@@ -144,7 +152,7 @@ class NotaAbajo {
 
     var acierto = false 
 
-    const x = 42
+    const x = xFlechaAbajo
 
     var y = 0
 
@@ -154,7 +162,7 @@ class NotaAbajo {
 
 
     method avanzar() {
-        y += 20 //El tamaño de las notas, 
+        y += distanciaEntreFlechas //El tamaño de las notas, 
     }
 
     method altura() = y //Para chequear si salio de la pantalla o no
@@ -167,7 +175,7 @@ class NotaDerecha {
 
     var acierto = false 
 
-    const x = 62
+    const x = xFlechaDerecha
 
     var y = 0
 
@@ -177,7 +185,7 @@ class NotaDerecha {
 
 
     method avanzar() {
-        y += 20 //El tamaño de las notas, 
+        y += distanciaEntreFlechas //El tamaño de las notas, 
     }
 
     method altura() = y //Para chequear si salio de la pantalla o no
@@ -196,20 +204,36 @@ object creadorDeCanciones{
         5.times({i => cancion.agregarAcorde(silencio)})
 
         cancion.agregarAcorde(new Acorde(notas = #{new NotaIzquierda()}))
+        cancion.agregarAcorde(silencio)
+        cancion.agregarAcorde(silencio)
         cancion.agregarAcorde(new Acorde(notas = #{new NotaDerecha()}))
+        cancion.agregarAcorde(silencio)
+        cancion.agregarAcorde(silencio)
         cancion.agregarAcorde(new Acorde(notas = #{new NotaIzquierda()}))
+        cancion.agregarAcorde(silencio)
+        cancion.agregarAcorde(silencio)
         cancion.agregarAcorde(new Acorde(notas = #{new NotaDerecha()}))
+        cancion.agregarAcorde(silencio)
+        cancion.agregarAcorde(silencio)
         cancion.agregarAcorde(new Acorde(notas = #{new NotaArriba ()}))
 
-        2.times({i => cancion.agregarAcorde(silencio)})
+        5.times({i => cancion.agregarAcorde(silencio)})
 
         cancion.agregarAcorde(new Acorde(notas = #{new NotaIzquierda()}))
+        cancion.agregarAcorde(silencio)
+        cancion.agregarAcorde(silencio)
         cancion.agregarAcorde(new Acorde(notas = #{new NotaDerecha()}))
+        cancion.agregarAcorde(silencio)
+        cancion.agregarAcorde(silencio)
         cancion.agregarAcorde(new Acorde(notas = #{new NotaIzquierda()}))
+        cancion.agregarAcorde(silencio)
+        cancion.agregarAcorde(silencio)
         cancion.agregarAcorde(new Acorde(notas = #{new NotaDerecha()}))
+        cancion.agregarAcorde(silencio)
+        cancion.agregarAcorde(silencio)
         cancion.agregarAcorde(new Acorde(notas = #{new NotaArriba ()}))
 
-        2.times({i => cancion.agregarAcorde(silencio)})
+        5.times({i => cancion.agregarAcorde(silencio)})
 
         return cancion
     }
