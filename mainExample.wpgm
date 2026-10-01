@@ -1,0 +1,22 @@
+import wollok.game.*
+import niveles.*
+
+program JuegoDeRitmo {
+
+	game.title("A definir")
+	game.height(120)
+	game.width(160)
+	game.cellSize(10)
+
+	game.start()
+
+	nivel1.iniciar()
+
+	//Para tocar las canciones deberia verse asi
+
+	
+	
+
+}
+
+
