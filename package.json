@@ -1,9 +1,8 @@
 {
-    "name": "juego_de_ritmo",
-    "version": "1.0.0",
-    "resourceFolder": "assets",
-  "wollokVersion": "4.2.3",
-    "author": "PC",
-    "license": "ISC"
-  }
-  
+  "name": "objetos-tp-integrador-juego",
+  "version": "1.0.0",
+  "wollokVersion": "4.0.0",
+  "author": "pdep",
+  "license": "GPL",
+  "resourceFolder":"assets"
+}

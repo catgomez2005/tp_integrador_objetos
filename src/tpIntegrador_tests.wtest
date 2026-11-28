@@ -1,0 +1,317 @@
+import src.menu.*
+import niveles.*
+import sistemaDeNotas.*
+import constantes.*
+import tiempo.*
+import layout.*
+import puntaje.*
+
+
+//Revisar el method initialize para los describe (Seteo de tiempo)
+
+
+
+describe "Movimiento de las notas" {
+
+    test "Una nota llega a su altura maxima cuando se cumple su tiempo de llegada" {
+        tiempo.setearModoMock()
+        tiempo.resetearTiempo()
+
+        const nota = nuevaNota.izquierda()
+        const tiempoLlegada = 500
+        const velocidad = 2
+
+        nota.inicializar(tiempoLlegada, velocidad)
+        nota.setearTiempoDeInicio(0)
+
+        // Avanzo el reloj hasta el momento de llegada.
+        tiempo.avanzarTiempo(tiempoLlegada)
+
+        assert.equals(
+            nota.alturaMaxima(),
+            nota.position().y()
+        )
+    }
+
+    test "Una nota aumenta su altura a medida que transcurre el tiempo" {
+        tiempo.setearModoMock()
+        tiempo.resetearTiempo()
+
+        const nota = nuevaNota.izquierda()
+        const tiempoLlegada = 500
+        const velocidad = 2
+
+        nota.inicializar(tiempoLlegada, velocidad)
+        nota.setearTiempoDeInicio(0)
+
+        // Primero llega a su altura maxima.
+        tiempo.avanzarTiempo(tiempoLlegada)
+
+        const alturaInicial = nota.position().y()
+
+        // Avanzo cinco ticks.
+        tiempo.avanzarTiempo(ticks * 5)
+
+        const alturaFinal = nota.position().y()
+
+        assert.notEquals(
+            alturaInicial,
+            alturaFinal
+        )
+    }
+
+    test "La nota mantiene su coordenada horizontal durante el movimiento" {
+        tiempo.setearModoMock()
+        tiempo.resetearTiempo()
+
+        const nota = nuevaNota.izquierda()
+
+        nota.inicializar(500, 2)
+        nota.setearTiempoDeInicio(0)
+
+        const posicionInicial = nota.position().x()
+
+        tiempo.avanzarTiempo(1000)
+
+        const posicionFinal = nota.position().x()
+
+        assert.equals(posicionInicial, posicionFinal)
+        assert.equals(izquierda.x(), posicionFinal)
+    }
+
+    test "La posicion de la nota se calcula respecto al inicio de la cancion" {
+        tiempo.setearModoMock()
+        tiempo.resetearTiempo()
+
+        const nota = nuevaNota.izquierda()
+
+        nota.inicializar(500, 2)
+        nota.setearTiempoDeInicio(0)
+
+        tiempo.avanzarTiempo(500)
+
+        const alturaAlLlegar = nota.position().y()
+
+        tiempo.avanzarTiempo(ticks * 3)
+
+        assert.equals(
+            alturaAlLlegar + 6,
+            nota.position().y()
+        )
+    }
+}
+
+
+describe "Puntaje" {
+
+    test "Al sumar puntos con una precision que iguala al errorMaximo, se incrementa el puntaje en la cantidad indicada" {
+
+        contadorPuntaje.iniciar()
+
+        contadorPuntaje.sumarPuntos(10, errorMaximo)
+
+        assert.equals(10, contadorPuntaje.puntaje())
+
+    }
+
+    test "Al sumar puntos con una precision menor al errorMaximo, se incrementa el puntaje con un bonus de 5 puntos" {
+
+        contadorPuntaje.iniciar()
+
+        contadorPuntaje.sumarPuntos(10, 0)
+
+        assert.equals(10 + 5 , contadorPuntaje.puntaje())
+
+    }
+
+  test "Cuando se borra y vuelve a iniciar el puntaje se resetea" {
+        contadorPuntaje.iniciar()
+
+        contadorPuntaje.sumarPuntos(10, 0)
+        contadorPuntaje.sumarPuntos(10, 0)
+
+        contadorPuntaje.borrarPuntaje()
+        contadorPuntaje.iniciar()
+
+
+        assert.equals(0, contadorPuntaje.puntaje())
+
+
+        contadorPuntaje.sumarPuntos(10, errorMaximo)
+
+        assert.equals(10, contadorPuntaje.puntaje())
+    }
+
+}
+
+
+describe "Puntaje y Combos Notas Cortas"{
+
+    test "Cuando se presiona una nota con una precision perfecta, suma puntosPorPresionar + 5" {
+
+        //Preparo el reloj en modo test
+        tiempo.setearModoMock()
+        tiempo.resetearTiempo()
+
+        //Creo una nota corta que llegara 500 milisegundos luego de que empiece la cancion con una velocidad arbitraria
+        const nota = nuevaNota.izquierda()
+        const tiempoLlegada = 500
+        const velocidad = 2
+
+        //Paso a la nota la informacion para que calcule su posicion respecto de una cancion que empieza en el milisegundo 0
+        nota.inicializar(tiempoLlegada, velocidad)
+        nota.setearTiempoDeInicio(0)
+
+        //Inicializo el contador de puntos
+        contadorPuntaje.iniciar()
+
+
+        //Pasan 500 milisegundos y presiono la nota, como coincide exacto con el tiempo de llegada la precision en perfecta
+
+        tiempo.avanzarTiempo(500)
+        nota.presionar()
+
+        assert.equals(puntosPorPresionar + 5, contadorPuntaje.puntaje())
+
+    }
+
+    test "Cuando se presiona una nota con una precision maso, suma puntosPorPresionar" {
+
+        //Preparo el reloj en modo test
+        tiempo.setearModoMock()
+        tiempo.resetearTiempo()
+
+        //Creo una nota corta que llegara 500 milisegundos luego de que empiece la cancion con una velocidad arbitraria
+        const nota = nuevaNota.izquierda()
+        const tiempoLlegada = 500
+        const velocidad = 2
+
+        //Paso a la nota la informacion para que calcule su posicion respecto de una cancion que empieza en el milisegundo 0
+        nota.inicializar(tiempoLlegada, velocidad)
+        nota.setearTiempoDeInicio(0)
+
+        //Inicializo el contador de puntos
+        contadorPuntaje.iniciar()
+
+
+        //Pasan 1000 milisegundos y presiono la nota, como coincide exacto con el tiempo de llegada la precision en maso
+
+        tiempo.avanzarTiempo(1000)
+        nota.presionar()
+
+        assert.equals(puntosPorPresionar, contadorPuntaje.puntaje())
+
+    }
+
+    test "Cuando se presionan 2 notas seguidas con precision perfecta, se considera el bonus por precision y por combo" {
+
+        //Preparo el reloj en modo test
+        tiempo.setearModoMock()
+        tiempo.resetearTiempo()
+
+        //Creo una nota corta que llegara 500 milisegundos luego de que empiece la cancion con una velocidad arbitraria
+        const nota1 = nuevaNota.izquierda()
+        const tiempoLlegada1 = 500
+        const velocidad = 2
+
+        //Creo una nota corta que llegara 1000 milisegundos luego de que empiece la cancion con una velocidad arbitraria
+        const nota2 = nuevaNota.izquierda()
+        const tiempoLlegada2 = 1000
+
+
+        //Paso a la nota la informacion para que calcule su posicion respecto de una cancion que empieza en el milisegundo 0
+        nota1.inicializar(tiempoLlegada1, velocidad)
+        nota1.setearTiempoDeInicio(0)
+
+        nota2.inicializar(tiempoLlegada2, velocidad)
+        nota2.setearTiempoDeInicio(0)
+
+        //Inicializo el contador de puntos y el de combos
+        contadorPuntaje.iniciar()
+        contadorCombo.iniciar()
+
+
+        //Pasan 500 milisegundos y presiono la nota1, como coincide exacto con el tiempo de llegada la precision en perfecta
+
+        tiempo.avanzarTiempo(500)
+        nota1.presionar()
+
+        //Las 1ra nota no considera el multiplicador, la 2da si
+
+        const puntajeNota1 = puntosPorPresionar + 5
+
+        assert.equals(puntajeNota1, contadorPuntaje.puntaje())
+
+
+        //La 2da nota ya considera el multiplicador
+
+        tiempo.avanzarTiempo(500)
+        nota2.presionar()
+
+        //Como se presionaron 2 notas seguidas el multiplicador se activa y vale (1 + notasSeguidas/10)
+
+        assert.equals((1 + 2/10), contadorCombo.multiplicador())
+
+        const puntajeNota2 = (puntosPorPresionar + 5)*(1+2/10)
+
+        assert.equals(puntajeNota1 + puntajeNota2, contadorPuntaje.puntaje())
+
+    }
+
+    test "Cuando se presiona una nota con una precision no perfecta se rompe el combo" {
+        
+        //Preparo el reloj en modo test
+        tiempo.setearModoMock()
+        tiempo.resetearTiempo()
+
+        //Creo una nota corta que llegara 500 milisegundos luego de que empiece la cancion con una velocidad arbitraria
+        const nota1 = nuevaNota.izquierda()
+        const tiempoLlegada1 = 500
+        const velocidad = 2
+
+        //Creo una nota corta que llegara 1000 milisegundos luego de que empiece la cancion con una velocidad arbitraria
+        const nota2 = nuevaNota.izquierda()
+        const tiempoLlegada2 = 1000
+
+
+        //Paso a la nota la informacion para que calcule su posicion respecto de una cancion que empieza en el milisegundo 0
+        nota1.inicializar(tiempoLlegada1, velocidad)
+        nota1.setearTiempoDeInicio(0)
+
+        nota2.inicializar(tiempoLlegada2, velocidad)
+        nota2.setearTiempoDeInicio(0)
+
+        //Inicializo el contador de puntos y el de combos
+        contadorPuntaje.iniciar()
+        contadorCombo.iniciar()
+
+
+        //Pasan 500 milisegundos y presiono la nota1, como coincide exacto con el tiempo de llegada la precision en perfecta
+
+        tiempo.avanzarTiempo(500)
+        nota1.presionar()
+
+        //Las 1ra nota no considera el multiplicador, la 2da si
+
+        const puntajeNota1 = puntosPorPresionar + 5
+
+        assert.equals(puntajeNota1, contadorPuntaje.puntaje())
+
+
+        //La 2da la presiono tarde, entonces se rompe el combo
+
+        tiempo.avanzarTiempo(1000)
+        nota2.presionar()
+
+        assert.equals(1, contadorCombo.multiplicador())
+
+        //Cuando se sumen puntos no considera ni el bonus por precision ni el multiplicador de combo
+        const puntajeNota2 = puntosPorPresionar
+
+        assert.equals(puntajeNota1 + puntajeNota2, contadorPuntaje.puntaje())
+    }
+
+
+}
+
+
