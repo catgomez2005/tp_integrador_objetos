@@ -1,7 +1,5 @@
 # Grupo
 
-Nombre: **Fans de bob esponja**
-
 Integrantes: **Caterina Gómez, Matias Dallavia, José Enderica**
 
 # Consigna TP Integrador
