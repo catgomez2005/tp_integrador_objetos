@@ -14,6 +14,8 @@ El TP debe:
 
 # Como correrlo
 
+Descargar el entorno de Wollok según este tutorial: https://www.wollok.org/getting_started/installation/
+
 Con la extensión de VSCode, pararse sobre el program y correr `Run Game`
 
 ![image](https://github.com/user-attachments/assets/532b04d4-dca8-4887-aa47-a3c631b42568)
@@ -24,26 +26,7 @@ wollok run juego.juego --skipValidations --port 4200 -p RUTA_AL_PROYECTO
 ```
 
 
-# Entregas
-
-## Checkpoint 1: 05/10
-
-Para el 05/10 debe estar subido en el repo el nombre, descripción y controles de su juego (editen este archivo en la sección **Juego** al final) y el código de lo que tengan hasta el momento.
-
-También, se deben proponer en que van a continuar trabajando para el siguiente checkpoint.
-
-## Checkpoint 2: 19/10
-
-Para el 19/10 debe estar subido arreglos que se hayan pedido en el primer checkpoint y nuevos cambios.
-
-## Entrega y corrección virtual sincrónica: 02/11
-
-Al igual que en los tps integradores anteriores, este día se dedica a corregir los trabajos prácticos.
-
-En esta entrega final se evaluará el uso de objetos en el tp.
-
-
-# 🎵 Wollok Dance
+# Wollok Dance
 
 ##  Descripción
 
@@ -92,9 +75,5 @@ Cada tecla de dirección controla la flecha correspondiente:
 A diferencia de las notas comunes, las notas largas requieren mantener presionada la tecla correspondiente durante toda su duración.
 
 Si soltás la tecla antes de tiempo, dejarás de obtener puntos por esa nota.
-
-![Mantener presionada una flecha](assets/readme/tocarFlechaLarga.png "Notas largas")
-
-![Ejecución de notas largas](assets/readme/tocarFlechasLarga2.png "Notas largas en juego")
 
 ---
